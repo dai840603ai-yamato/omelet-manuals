@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>夜メニュー早見表</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF;
+    --surface: #FFFFFF;
+    --surface-soft: #ECEFE4;
+    --ink: #22301F;
+    --ink-soft: #566250;
+    --ink-faint: #8B9484;
+    --line: #DCE2D1;
+    --accent: #C07A2B;
+    --accent-ink: #7A4A14;
+    --accent-soft: #F3E2C3;
+    --wait: #B5852B;
+    --wait-soft: #F3E6C9;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:26px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+
+  .pdf-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+    font-size:13.5px; font-weight:700; color:var(--accent-ink);
+    background:var(--accent-soft); border:1px solid var(--accent); border-radius:8px;
+    padding:9px 16px; text-decoration:none; width:fit-content;
+  }
+  .pdf-link:hover{ filter:brightness(0.97); }
+
+  .note-box{
+    background:var(--wait-soft); border:1px solid var(--wait); border-radius:10px;
+    padding:14px 18px; margin-bottom:28px; font-size:13.5px; color:var(--ink);
+  }
+  .note-box b{ color:var(--accent-ink); }
+  .note-box ul{ margin:6px 0 0; padding-left:18px; }
+  .note-box li{ margin-bottom:4px; }
+
+  .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+  table{ border-collapse:collapse; width:100%; min-width:920px; background:var(--surface); font-variant-numeric: tabular-nums; }
+  th,td{ border:1px solid var(--line); text-align:center; padding:10px 8px; font-size:13.5px; }
+  thead th{
+    background:var(--surface-soft); color:var(--ink-soft); font-weight:700;
+    font-size:12.5px; letter-spacing:.02em; vertical-align:bottom; padding:12px 8px;
+  }
+  thead th .colno{ display:block; font-size:11px; color:var(--ink-faint); font-weight:700; margin-bottom:2px; }
+  tbody th{
+    background:var(--surface-soft); text-align:left; font-weight:700; font-size:13.5px;
+    white-space:nowrap; padding:12px 14px; color:var(--ink);
+  }
+  tbody th .rowno{ color:var(--accent-ink); font-weight:800; margin-right:6px; }
+  tbody th .price{ display:block; margin-top:3px; font-weight:700; font-size:12px; color:var(--accent-ink); }
+  tbody th .price .note{ font-weight:400; color:var(--ink-faint); }
+  td.mark{ font-size:15px; color:var(--ink); font-weight:700; }
+  td.mark.bread{ color:var(--accent); font-weight:800; }
+  td.empty{ color:var(--ink-faint); font-size:11px; }
+  tbody tr:nth-child(even) td{ background:var(--bg); }
+
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; margin:14px 2px 0; font-size:12.5px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend b{ font-size:14px; }
+  .legend b.bread{ color:var(--accent); }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+
+  @media (max-width:640px){
+    .masthead h1{ font-size:22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ ディナーメニュー早見表</div>
+    <h1>夜メニュー早見表</h1>
+    <div class="tag-row">
+      <span class="tag">対象：サラダ場</span>
+      <span class="tag">全スタッフ・常時</span>
+      <span class="tag">ステータス：完成</span>
+    </div>
+    <a class="pdf-link" href="https://drive.google.com/file/d/1uf6IFX3OpF2O7EOtRCYGy4L0H8LrwNIZ/view?usp=sharing" target="_blank" rel="noopener">📄 Googleドライブで開く（ここから保存できます）</a>
+  </div>
+
+  <div class="note-box">
+    <b>注意点</b>
+    <ul>
+      <li>セットとコースでは「スープとパンを出すタイミング」が異なるので注意する</li>
+      <li>「前菜」と、アラカルトの「前菜の三種盛り」は別物なので混同しない</li>
+      <li>パーティー大皿はその時によりメニューが変わるので、その時のメニューの張り出しを必ず確認する</li>
+    </ul>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left; background:var(--surface);"></th>
+          <th><span class="colno">1</span>食前酒<br>（飲み放題注文時は不要）</th>
+          <th><span class="colno">2</span>生ハムのサラダ</th>
+          <th><span class="colno">3</span>前菜</th>
+          <th><span class="colno">4</span>スープ</th>
+          <th><span class="colno">5</span>ご飯・パン</th>
+          <th><span class="colno">6</span>魚料理</th>
+          <th><span class="colno">7</span>口直し</th>
+          <th><span class="colno">8</span>肉料理</th>
+          <th><span class="colno">9</span>デザート</th>
+          <th><span class="colno">10</span>デザートプレート</th>
+          <th><span class="colno">11</span>コーヒー・紅茶</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><span class="rowno">1</span>選べるメインセット<span class="price">¥2,500</span></th>
+          <td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">2</span>サーロイン・ヒレステーキセット<span class="price">サーロイン¥3,500／ヒレ¥4,000</span></th>
+          <td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">3</span>コース（一泊二食）<span class="price">¥4,800</span></th>
+          <td class="mark">○</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="mark bread">◎</td><td class="mark">○</td><td class="mark">○</td><td class="mark">○</td><td class="mark">○</td><td class="empty">−</td><td class="mark">○</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">4</span>アニバコース<span class="price">¥3,800</span></th>
+          <td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="mark bread">◎</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">5</span>プレミアムアニバコース<span class="price">¥5,800</span></th>
+          <td class="mark">○</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="mark bread">◎</td><td class="mark">○</td><td class="mark">○</td><td class="mark">○</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">6</span>パーティー大皿<span class="price">¥3,200〜5,700<span class="note">（都度変動・内容要確認）</span></span></th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><b>○</b> 提供する</span>
+    <span><b class="bread">◎</b> ご飯ではなくパンを出す</span>
+  </div>
+
+  <footer>
+    <span>最終更新：2026/12/10</span>
+    <span>内容確定済み。連絡ノート投稿文・PDF版も別途お届け済みです。</span>
+  </footer>
+</div>
+</body>
+</html>

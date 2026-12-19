@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>グラスの使い分け一覧</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF; --surface: #FFFFFF; --surface-soft: #ECEFE4;
+    --ink: #22301F; --ink-soft: #566250; --ink-faint: #8B9484; --line: #DCE2D1;
+    --accent: #C07A2B; --accent-ink: #7A4A14; --accent-soft: #F3E2C3;
+    --wait: #B5852B; --wait-soft: #F3E6C9;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:26px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+  .tag.wait{ background:var(--wait-soft); color:var(--wait); border-color:var(--wait); }
+
+  .note-box{
+    background:var(--wait-soft); border:1px solid var(--wait); border-radius:10px;
+    padding:12px 16px; margin-bottom:22px; font-size:13.5px; color:var(--ink);
+  }
+  .note-box b{ color:var(--accent-ink); }
+
+  .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+  table{ border-collapse:collapse; width:100%; min-width:1500px; background:var(--surface); font-variant-numeric: tabular-nums; }
+  th,td{ border:1px solid var(--line); text-align:center; padding:8px 6px; font-size:12.5px; }
+  thead th{
+    background:var(--surface-soft); color:var(--ink-soft); font-weight:700;
+    font-size:11.5px; vertical-align:bottom; padding:10px 6px; writing-mode:vertical-rl; text-orientation:mixed;
+    height:120px;
+  }
+  thead th.corner{ writing-mode:initial; text-align:left; background:var(--surface); border:none; }
+  tbody th{
+    background:var(--surface-soft); text-align:left; font-weight:700; font-size:13px;
+    white-space:nowrap; padding:10px 12px; color:var(--ink);
+  }
+  tbody th .rowno{ color:var(--accent-ink); font-weight:800; margin-right:4px; }
+  td.mark{ font-size:14px; color:var(--ink); font-weight:700; }
+  td.empty{ color:var(--ink-faint); font-size:11px; }
+  td.text{ font-size:11px; color:var(--accent-ink); font-weight:700; line-height:1.3; }
+  tbody tr:nth-child(even) td{ background:var(--bg); }
+
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; margin:14px 2px 0; font-size:12.5px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend b{ font-size:14px; }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>グラスの使い分け一覧</h1>
+    <div class="tag-row">
+      <span class="tag">対象：ドリンク</span>
+      <span class="tag">ステータス：完成</span>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <b>注意</b>：グラスが指定されていても、提供方法（水割り・ソーダ割・お湯割り等）によって使うグラスが変わるものは「文字」欄に明記しています。
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="corner"></th>
+          <th>ホワイトホース</th>
+          <th>それ以外の<br>ウイスキー</th>
+          <th>ワイン<br>カクテル</th>
+          <th>レモン・<br>グレフルサワー</th>
+          <th>梅酒</th>
+          <th>モヒート・<br>カシス・チャイナ</th>
+          <th>グラスワイン・<br>ボトルワイン</th>
+          <th>スパークリング<br>ワイン</th>
+          <th>生ビール</th>
+          <th>クラフト<br>ビール二種</th>
+          <th>犬山ビール</th>
+          <th>ノンアル<br>ビール</th>
+          <th>日本酒<br>（三千盛）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><span class="rowno">1</span>アラカルトグラス</th>
+          <td class="text">水割り、<br>ソーダ割</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="text">水割り、<br>ソーダ割</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">2</span>セットグラス</th>
+          <td class="empty">−</td><td class="text">水割り、<br>ソーダ割</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">3</span>ロック用グラス</th>
+          <td class="mark">○</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">4</span>ホット用グラス</th>
+          <td class="text">お湯割り</td><td class="text">お湯割り</td><td class="empty">−</td><td class="empty">−</td><td class="text">お湯割り</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">5</span>お猪口</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">6</span>水用ワイングラス</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="text">飲み放題時</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">7</span>ワイングラス</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">8</span>シャンパングラス</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">9</span>生ビール用グラス</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">10</span>クラフトビールグラス</th>
+          <td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="mark">○</td><td class="mark">○</td><td class="mark">○</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">11</span>飲み放題時利用の<br>その他グラス</th>
+          <td class="text">飲み放題</td><td class="empty">−</td><td class="empty">−</td><td class="text">飲み放題</td><td class="text">飲み放題</td><td class="text">飲み放題</td><td class="empty">−</td><td class="empty">−</td><td class="text">飲み放題</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td><td class="empty">−</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><b>○</b> 使用する</span>
+    <span><b style="color:var(--accent-ink);">文字</b> 条件付き・指定用途で使用</span>
+    <span><b style="color:var(--ink-faint);">−</b> 使用しない</span>
+  </div>
+
+  <footer>
+    <span>最終更新：2026/12/10</span>
+    <span>内容確定済み。連絡ノート投稿文・PDF版も別途お届け済みです。</span>
+  </footer>
+</div>
+</body>
+</html>

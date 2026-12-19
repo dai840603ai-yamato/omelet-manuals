@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>全スタッフ共通注意事項</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF;
+    --surface: #FFFFFF;
+    --surface-soft: #ECEFE4;
+    --ink: #22301F;
+    --ink-soft: #566250;
+    --ink-faint: #8B9484;
+    --line: #DCE2D1;
+    --accent: #C07A2B;
+    --accent-ink: #7A4A14;
+    --accent-soft: #F3E2C3;
+    --wait: #B5852B;
+    --wait-soft: #F3E6C9;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:26px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+  .tag.wait{ background:var(--wait-soft); color:var(--wait); border-color:var(--wait); }
+
+  .note-list{ display:flex; flex-direction:column; gap:14px; }
+  .note-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; box-shadow:var(--shadow); display:flex; gap:14px;
+  }
+  .note-n{
+    flex:none; width:28px; height:28px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent-ink); font-weight:800;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .note-body{ font-size:14.5px; color:var(--ink); }
+  .note-body .sub{ display:block; margin-top:6px; font-size:13px; color:var(--ink-soft); }
+  .note-body .sub b{ color:var(--accent-ink); }
+
+  .add-hint{
+    margin-top:18px; text-align:center; font-size:13px; color:var(--ink-faint);
+    border:1px dashed var(--line); border-radius:10px; padding:14px;
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 新人スタートアップ向け</div>
+    <h1>全スタッフ共通注意事項</h1>
+    <div class="tag-row">
+      <span class="tag">対象：全体共有・新人研修</span>
+      <span class="tag wait">ステータス：作成中（随時追記）</span>
+    </div>
+  </div>
+
+  <div class="note-list">
+    <div class="note-item">
+      <div class="note-n">1</div>
+      <div class="note-body">
+        従業員用の入口は店舗の西側（駅の反対側）のスライド式の扉から入る。
+        <span class="sub"><b>※注意</b>入る時に一般の通行人に注意して開けるようにする</span>
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="note-n">2</div>
+      <div class="note-body">
+        挨拶は元気よく、時間帯に関係なく「おはようございます」で入ってくる。
+      </div>
+    </div>
+  </div>
+
+  <div class="add-hint">今後、随時追記予定</div>
+
+  <footer>
+    <span>最終更新：2026/12/10</span>
+    <span>項目を追記していくマニュアルです。内容が揃ったら連絡ノート投稿文・PDF版も作成します。</span>
+  </footer>
+</div>
+</body>
+</html>

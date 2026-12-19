@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ビールサーバー週一スポンジ洗浄</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ea;
+    --surface:#ffffff;
+    --surface-alt:#f0ead9;
+    --ink:#262019;
+    --ink-soft:#766a57;
+    --line:#e3d9c4;
+    --line-strong:#d3c6a8;
+
+    --zone:#0f5c52;
+    --zone-soft:#e1efe9;
+    --crit:#b8281f;
+    --crit-soft:#f9dcd6;
+
+    --shadow:0 1px 2px rgba(38,32,25,.05), 0 10px 24px -16px rgba(38,32,25,.28);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#17150f; --surface:#211d15; --surface-alt:#2a251a;
+      --ink:#f1ead9; --ink-soft:#ab9e84; --line:#3a3324; --line-strong:#4c4330;
+      --zone:#5fcbb9; --zone-soft:#17322c; --crit:#f0988d; --crit-soft:#3a1915;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -18px rgba(0,0,0,.7);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17150f; --surface:#211d15; --surface-alt:#2a251a;
+    --ink:#f1ead9; --ink-soft:#ab9e84; --line:#3a3324; --line-strong:#4c4330;
+    --zone:#5fcbb9; --zone-soft:#17322c; --crit:#f0988d; --crit-soft:#3a1915;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -18px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%}
+  .wrap{max-width:740px;margin:0 auto;padding:36px 18px 80px}
+  h1,h2{font-family:"Shippori Mincho B1","Shippori Mincho",serif; text-wrap:balance; margin:0}
+  header.page{ border-bottom:3px double var(--line-strong); padding-bottom:20px; margin-bottom:22px; }
+  .kicker{ font-size:12px; letter-spacing:.14em; color:var(--ink-soft); text-transform:uppercase; margin-bottom:8px; }
+  h1{font-size:clamp(24px,5vw,32px); font-weight:800}
+  .lede{color:var(--ink-soft); font-size:13.5px; margin-top:8px; max-width:48em}
+  .tabs{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .tabchip{font-size:11.5px; font-weight:700; color:var(--ink-soft); background:var(--surface-alt); border:1px solid var(--line); border-radius:999px; padding:3px 11px}
+
+  .source{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:14px 18px; box-shadow:var(--shadow); margin-bottom:30px; font-size:13px; color:var(--ink-soft);
+  }
+  .source b{color:var(--ink)}
+
+  section.zone{margin-bottom:34px}
+  .zone-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:14px; border-left:5px solid var(--zone); padding-left:12px; }
+  .zone-head h2{font-size:18px; color:var(--zone)}
+
+  .steps{display:flex; flex-direction:column; gap:10px}
+  .step{
+    display:flex; gap:14px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:15px 18px; box-shadow:var(--shadow);
+  }
+  .step .num{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--zone-soft); color:var(--zone);
+    font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+  .step .body{min-width:0; flex:1}
+  .step .action{font-size:15px; font-weight:700; line-height:1.6}
+  .step .note{
+    margin-top:8px; font-size:13px; color:var(--ink-soft);
+    background:var(--surface-alt); border-radius:8px; padding:9px 12px; line-height:1.65;
+  }
+  .step .note + .note{ margin-top:6px; }
+
+  .callout{
+    margin-top:12px; display:flex; gap:10px; align-items:flex-start;
+    background:var(--crit-soft); border:1px dashed var(--crit);
+    border-radius:10px; padding:11px 14px; font-size:13px; color:var(--ink);
+  }
+  .callout .mark{color:var(--crit); font-weight:800; flex:none}
+
+  .photo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .photo-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+  .photo-card img{ display:block; width:100%; height:160px; object-fit:cover; }
+  .photo-card .cap{ padding:9px 12px; font-size:12.5px; color:var(--ink-soft); }
+  @media (max-width:640px){ .photo-grid{ grid-template-columns:1fr; } }
+
+  footer{ margin-top:50px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <div class="kicker">Beer Server Cleaning · ドリンク(週1回)</div>
+    <h1>ビールサーバー週一スポンジ洗浄</h1>
+    <p class="lede">毎日の水通し洗浄では落とせない、ビールホース内側の汚れをスポンジで落とす週1回以上の本格洗浄。タップ・ディスペンスヘッドの分解洗浄もあわせて行う。</p>
+    <div class="tabs">
+      <span class="tabchip">ドリンク</span>
+      <span class="tabchip">原則 日曜夜・閉店後</span>
+    </div>
+  </header>
+
+  <section class="zone">
+    <div class="zone-head"><h2>準備</h2></div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">—</span>
+        <div class="body">
+          <div class="action">毎日の水通し洗浄と同様、洗浄樽(洗浄タンク)・水受け容器・洗浄スポンジを用意する</div>
+          <div class="note">「毎日の水通し洗浄」の手順と共通する部分が多いので、先にそちらも確認しておく。</div>
+          <div class="note">スポンジはサーバー右の白いカゴの中にある。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone">
+    <div class="zone-head"><h2>手順</h2></div>
+    <div class="steps">
+
+      <div class="step">
+        <span class="num">1</span>
+        <div class="body">
+          <div class="action">洗浄樽の満水ラインまで水を入れて蓋を閉め、ディスペンスヘッドを樽生から外して洗浄樽に付け替える</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">2</span>
+        <div class="body">
+          <div class="action">水受け容器を用意し、コックを前後に倒して水洗浄する(泡のラインも)</div>
+          <div class="note">水が出きったらディスペンスヘッドのレバーを上げ、洗浄樽のガス抜きボタンを押してガスを抜く。完全に抜けたらディスペンスヘッドを取り外す。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">3</span>
+        <div class="body">
+          <div class="action">再度、洗浄樽に水を入れてディスペンスヘッドと接続する(まだレバーは下ろさない)</div>
+          <div class="note">ディスペンスヘッドとビールホースの繋ぎ目を外し、中に洗浄スポンジをセット。ホースを再度繋いで、ディスペンスヘッドのレバーを下ろす。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">4</span>
+        <div class="body">
+          <div class="action">コックを前後に何度か倒し、スポンジ洗浄を実施する</div>
+          <div class="note">スポンジがビールホース内を通ることで、水通し洗浄では落とせなかった汚れを落とす。水を出しきったらレバーを上げ、ガス抜きボタンを押してガスを抜く。完全に抜けたらディスペンスヘッドを取り外す。</div>
+          <div class="note">※スポンジはこの時点ではまだ取り出さない(手順7でコックから回収する)。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">5</span>
+        <div class="body">
+          <div class="action">生樽のつなぎ目に水かソーダを入れ、ペーパーで水気を吸い取る</div>
+          <div class="note">ペーパーがちぎれて異物混入にならないよう、優しく"吸い取る"ようにする。ディスペンスヘッドにはアルコールスプレーを噴霧し、レバーを下ろさずに生樽に繋いで保管する。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">6</span>
+        <div class="body">
+          <div class="action">洗浄樽も軽く水洗いする</div>
+          <div class="note">毎日の水通し洗浄でも使っているので清潔な状態。洗剤残りを防ぐため、洗剤は使用しない。裏返しにして自然乾燥させる。</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">7</span>
+        <div class="body">
+          <div class="action">コック内に残っているスポンジを取り出す</div>
+          <div class="note">コックを分解し、専用の洗浄ブラシで水洗いする。水切りのうえに置いて自然乾燥させる。</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="callout">
+      <span class="mark">⚠</span>
+      <span>ガス抜きは必ず「レバーを上げてから」行う。手順3は水を入れた直後にレバーを下ろさない(まだ下ろさない)点に注意。</span>
+    </div>
+  </section>
+
+  <section class="zone">
+    <div class="zone-head"><h2>参考写真(用語の確認用)</h2></div>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="keg_coupler.jpg" alt="生樽のディスペンスヘッド接続部">
+        <div class="cap">生樽とディスペンスヘッドの接続部分</div>
+      </div>
+      <div class="photo-card">
+        <img src="cock.jpg" alt="タップ・コック部分">
+        <div class="cap">タップ・コック部分</div>
+      </div>
+      <div class="photo-card">
+        <img src="gas_regulator.jpg" alt="ガスボンベの圧力調整部">
+        <div class="cap">ガスボンベの圧力調整部分</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    メーカー公式情報と業務用備品専門サイトの手順をもとに作成した骨子版。現場の実際のサーバー型式と手順が一致するか、初回実施時に確認する。
+  </footer>
+
+</div>
+</body>
+</html>

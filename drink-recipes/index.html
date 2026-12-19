@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ドリンク作成マニュアル</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6EF; --surface:#FFFFFF; --surface-soft:#ECEFE4;
+    --ink:#22301F; --ink-soft:#566250; --ink-faint:#8B9484; --line:#DCE2D1;
+    --accent:#C07A2B; --accent-ink:#7A4A14; --accent-soft:#F3E2C3;
+    --ok:#3E7A52; --ok-soft:#DDEBE0;
+    --wait:#B5852B; --wait-soft:#F3E6C9;
+    --bad:#AE4B3C; --bad-soft:#F6E0DB;
+    --shadow:0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#161D14; --surface:#1E261B; --surface-soft:#242C20;
+      --ink:#ECEFE2; --ink-soft:#ABB5A0; --ink-faint:#76806E; --line:#313A2B;
+      --accent:#E0A34C; --accent-ink:#F0C480; --accent-soft:#3A2C16;
+      --ok:#6FB787; --ok-soft:#22321E;
+      --wait:#D8AE5C; --wait-soft:#332C18;
+      --bad:#E08A78; --bad-soft:#3A241F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#161D14; --surface:#1E261B; --surface-soft:#242C20;
+    --ink:#ECEFE2; --ink-soft:#ABB5A0; --ink-faint:#76806E; --line:#313A2B;
+    --accent:#E0A34C; --accent-ink:#F0C480; --accent-soft:#3A2C16;
+    --ok:#6FB787; --ok-soft:#22321E;
+    --wait:#D8AE5C; --wait-soft:#332C18;
+    --bad:#E08A78; --bad-soft:#3A241F;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;line-height:1.7}
+  img{max-width:100%}
+  h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;text-wrap:balance;margin:0}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 20px 90px}
+
+  .masthead{display:flex;flex-direction:column;gap:8px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;text-transform:uppercase}
+  .masthead h1{font-size:27px;font-weight:800}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);border:1px solid var(--line)}
+  .tag.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+
+  .confirm-box{
+    background:var(--wait-soft);border:1px solid var(--wait);border-radius:14px;
+    padding:16px 20px;margin-bottom:40px;
+  }
+  .confirm-box h2{font-size:14.5px;color:var(--wait);margin-bottom:8px}
+  .confirm-list{margin:0;padding-left:20px;font-size:13px;color:var(--ink)}
+  .confirm-list li{margin-bottom:5px}
+
+  section.cat{margin-bottom:46px}
+  .cat-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;border-left:5px solid var(--accent);padding-left:12px}
+  .cat-head h2{font-size:20px;color:var(--accent-ink)}
+  .cat-lede{color:var(--ink-soft);font-size:13px;margin:4px 0 16px 17px}
+
+  .recipe-grid{display:flex;flex-direction:column;gap:14px}
+  .recipe{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;box-shadow:var(--shadow);
+  }
+  .recipe-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .recipe-name{font-size:15.5px;font-weight:800}
+  .recipe-price{font-size:13px;color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .recipe-body{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+  @media (max-width:640px){.recipe-body{grid-template-columns:1fr}}
+  .ing-list{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-soft)}
+  .ing-list li{margin-bottom:3px}
+  .step-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+  .step-list li{margin-bottom:5px}
+  .col-label{font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);font-weight:700;text-transform:uppercase;margin-bottom:5px}
+  .note-line{margin-top:8px;font-size:12px;color:var(--ink-soft);background:var(--surface-soft);border-radius:8px;padding:7px 10px}
+  .ratio-chip{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin-right:6px}
+  .simple-note{font-size:13px;color:var(--ink-soft);font-style:italic}
+
+  .missing{border:1px dashed var(--ink-faint);background:transparent}
+  .missing .recipe-name{color:var(--ink-faint)}
+
+  .group-note{font-size:12.5px;color:var(--ink-soft);background:var(--surface-soft);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+  .group-note a{color:var(--accent-ink);font-weight:700;text-decoration:none}
+
+  .mega-head{margin:52px 0 30px;padding-bottom:10px;border-bottom:3px double var(--accent)}
+  .mega-head:first-of-type{margin-top:0}
+  .mega-head h2{font-size:25px;font-weight:800;color:var(--ink)}
+  .page-break{break-before:page}
+  @media print{ .page-break{break-before:page} }
+
+  footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12.5px;color:var(--ink-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>ドリンク作成マニュアル</h1>
+    <div class="tag-row">
+      <span class="tag">対象：ドリンク</span>
+      <span class="tag ok">ステータス：完成</span>
+    </div>
+  </div>
+
+  <div class="mega-head"><h2>アルコール飲料</h2></div>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ビール</h2></div>
+    <div class="group-note">基本は同じ。使用グラスは<a href="../glass-usage/">「グラスの使い分け一覧」</a>を参照して提供する。</div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">一番搾り(生ビール)</div><div class="recipe-price">¥650</div></div>
+        <div class="col-label">注ぎ方(一度注ぎ・待ち時間なし)</div>
+        <ul class="step-list">
+          <li>グラスをコック(カラン)に45度の角度でセットする</li>
+          <li>レバーを手前に倒し、泡を立てないようにグラスの内壁を伝わせて液を7割まで注ぐ</li>
+          <li>グラスを立て、レバーを奥に倒して泡だけを残り3割分注ぎ、液体7：泡3に仕上げる</li>
+        </ul>
+        <div class="note-line">待ち時間なしの一度注ぎでOK。泡がフタになり酸化・炭酸抜けを防ぐので、泡は必ず3割残す。<br><b>目安：グラスの「KIRIN」の文字の中心くらいに、泡と液体の境界線がくるように。</b></div>
+      </div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">ノンアルコールビール</div><div class="recipe-price">¥600</div></div><div class="note-line"><b>チャンバー内に4本以上を常に保つ！！</b></div></div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">シャンディーガフ</div><div class="recipe-price">¥600</div></div>
+        <div class="note-line"><span class="ratio-chip">ビール:ジンジャーエール = 1:1</span></div>
+        <ul class="step-list">
+          <li>冷えたグラスにジンジャーエールを先に注ぐ</li>
+          <li>次にビールをゆっくり注ぐ(ビールが先だと炭酸が激しく泡立ち吹きこぼれるので、順番厳守)</li>
+        </ul>
+        <div class="note-line">ステアはしない</div>
+      </div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">犬山美偉浄</div><div class="recipe-price">¥1,000</div></div><div class="note-line"><b>チャンバー内に4本以上を常に保つ！！</b></div></div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">クラフトビール</div><div class="recipe-price">別紙メニュー</div></div>
+        <div class="note-line"><b>生ビールとグラスが違うので注意！</b><br><b>泡の入れ方コツがあるので必ず確認してください</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>サワー</h2></div>
+    <div class="cat-lede">アラカルトグラス使用。リキュール液：炭酸水 = 3：7の比率。</div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">レモンサワー</div><div class="recipe-price">¥650</div></div><ul class="step-list"><li>氷を8割まで入れる</li></ul><div class="note-line"><span class="ratio-chip">リキュール液:炭酸水 = 3:7</span>最後にステア</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">グレープフルーツサワー</div><div class="recipe-price">¥650</div></div><ul class="step-list"><li>氷を8割まで入れる</li></ul><div class="note-line"><span class="ratio-chip">リキュール液:炭酸水 = 3:7</span>最後にステア</div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ウイスキー</h2></div>
+    <div class="cat-lede">ロック・水割り・ソーダ割りの3パターン。</div>
+    <div class="group-note">
+      <b>知多／グレンフィディック12年スペシャルリザーブ／ブラントンブラック／フォアローゼスプラチナ</b>共通の作り方 ──<br>
+      ☆ソーダ割り・水割り(セットドリンクのグラス小)：大氷にウイスキー30ml入れて、ソーダ水か水で割る<br>
+      ☆ロック：ロックグラスに氷3個入れてウイスキー30ml入れてステア
+    </div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ホワイトホース</div><div class="recipe-price">¥600</div></div>
+        <div class="recipe-body">
+          <div>
+            <div class="col-label">分量</div>
+            <ul class="ing-list"><li>ロック：氷3個 + 30ml</li><li>ソーダ割り：規定量</li><li>水割り：60ml</li></ul>
+          </div>
+          <div>
+            <div class="col-label">作り方</div>
+            <ul class="step-list">
+              <li>ソーダ割り：ビールサーバー横の炭酸サーバーのレバー(混合)で8割入れる</li>
+              <li>ロック：ロックグラスに氷3個入れてウイスキーを30ml入れてステア</li>
+              <li>水割り：アラカルトグラスに氷を入れて60mlウイスキー、ステアしてから水を8割まで入れる</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-line">水割りのみ他のウイスキーと分量が異なるが、使用グラスのサイズが違うため(「グラスの使い分け一覧」参照)。問題なし。</div>
+      </div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">知多</div><div class="recipe-price">¥1,100</div></div><div class="simple-note">共通の作り方(上記)の通り</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">グレンフィディック12年スペシャルリザーブ</div><div class="recipe-price">¥1,100</div></div><div class="simple-note">共通の作り方(上記)の通り</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">ブラントンブラック</div><div class="recipe-price">¥1,500</div></div><div class="simple-note">共通の作り方(上記)の通り</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">フォアローゼスプラチナ</div><div class="recipe-price">¥1,800</div></div><div class="simple-note">共通の作り方(上記)の通り</div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ワイン</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">スパークリングワイン(ボトル)</div><div class="recipe-price">¥2,500〜</div></div>
+        <div class="col-label">保管・提供方法(白ワインのボトルも同様)</div>
+        <ul class="step-list">
+          <li>保管場所：チャンバー入って左下</li>
+          <li>シャンパンバケツに氷を入れてワインを刺し、下に木皿(小)を敷く</li>
+          <li>綺麗なタオルを四つ折りにして一緒に提供する</li>
+        </ul>
+        <div class="note-line">※それぞれ抜栓方法があるので注意して抜栓して提供<br>※使用したら必ず「発注依頼表」に記入</div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ボトル(赤)</div></div>
+        <ul class="step-list"><li>ホールにあるワインクーラーから出してきて抜栓する</li><li>グラスとタオルと一緒にして提供する</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">グラスワイン(赤／白)</div><div class="recipe-price">¥650</div></div>
+        <ul class="step-list"><li>グラスの一番膨らんでいるところまで注ぐ</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>梅酒</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">梅酒</div><div class="recipe-price">¥600</div></div><div class="note-line">ロック・水割り・ソーダ割り。<span class="ratio-chip">60ml</span>ウイスキーと同様の作り方(知多等と同じ手順)</div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>焼酎</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">かおり麦</div><div class="recipe-price">¥600</div></div><div class="note-line">ロック・水割り・ソーダ割り。<span class="ratio-chip">60ml</span>ウイスキーと同様の作り方</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">幻の露(芋)</div><div class="recipe-price">¥600</div></div><div class="note-line">ロック・水割り・ソーダ割り。<span class="ratio-chip">60ml</span>ウイスキーと同様の作り方</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">DAIYAME(芋)</div><div class="recipe-price">¥700</div></div><div class="note-line">ロック・水割り・ソーダ割り。<span class="ratio-chip">60ml</span>ウイスキーと同様の作り方。<b>ライチ風味、ソーダ割りがオススメ</b></div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>日本酒</h2></div>
+    <div class="group-note">基本は同じ。使用グラスは<a href="../glass-usage/">「グラスの使い分け一覧」</a>を参照して提供する。</div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">三千盛 特醸 とっくり瓶</div><div class="recipe-price">¥1,100</div></div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>カクテル</h2></div>
+    <div class="cat-lede">アラカルトグラス使用、大氷。</div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ジントニック</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ジン 30ml</li><li>トニックウォーター 8分目</li><li>ライムスライス 3枚</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>大氷を入れてジン30ml入れてトニックウォーターを8分目まで入れる</li>
+            <li>ライムスライスをふちに3枚入れる(1枚はのみ口のふちをなぞる。ライムの味を感じさせる)</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">モスコミュール</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ウォッカ 30ml</li><li>ジンジャーエール 8分目</li><li>ライムスライス 3枚</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>大氷を入れてウォッカ30ml入れてジンジャーエールを8分目まで入れる</li>
+            <li>ライムスライスをふちに3枚入れる(1枚はのみ口のふちをなぞる)</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カシスオレンジ</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>カシス 45ml</li><li>オレンジジュース 8分目</li><li>オレンジスライス 1枚</li><li>ミント 1枚</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスに氷を満タンに入れる</li><li>カシス45ml入れる</li><li>ジュースを8分目まで入れマドラーをつける</li><li>オレンジスライス、ミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カシスソーダ</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>カシス 45ml</li><li>炭酸水 8分目</li><li>レモンスライス 1枚</li><li>ミント 1枚</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスに氷を満タンに入れる</li><li>カシス45ml入れる</li><li>炭酸水を8分目まで入れ混ぜる</li><li>レモンスライス1枚、ミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">チャイナブルー</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ディタ 45ml</li><li>グレープフルーツジュース(黄色) 8分目</li><li>ブルーキュラソーシロップ 3プッシュ</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>氷を入れる</li><li>ディタ45ml入れる</li><li>グレープフルーツジュース(黄色)を8分目まで入れる</li><li>ブルーキュラソーシロップ3プッシュ入れる</li><li>ステア</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">モヒート</div><div class="recipe-price">¥700</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>バカルディ(ラム) 60ml</li><li>炭酸水 8分目</li><li>ライムスライス 3枚</li><li>ミント 7枚＋仕上げ1枚</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスにミント7枚入れて潰す</li><li>大氷を入れる</li><li>バカルディを60ml入れる</li><li>炭酸水を8分目まで入れ混ぜる</li><li>ライム1枚でグラスのふちをなぞり、ライムスライス3枚とミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ワインカクテル</h2></div>
+    <div class="cat-lede">小さいワイングラスに氷4コ、8割りくらいまで入れてから注ぐ。</div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">キティ</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">赤ワイン:ジンジャーエール = 1:1</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">カーディナル</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">赤ワイン7〜8割 + カシス15ml</span>(赤ワインを先に、カシスを底に沈める構成)</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">カリモーチョ</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">赤ワイン:コーラ = 1:1</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">オペレーター</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">白ワイン:ジンジャーエール = 1:1</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">キール</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">白ワイン7〜8割 + カシス15ml</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">ホワイト・ワインクーラー</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">白ワイン:オレンジジュース = 1:1</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">スプリッツァー</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">白ワイン:炭酸水 = 1:1</span></div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">スプリッツァー・ルージュ</div><div class="recipe-price">¥650</div></div><div class="note-line"><span class="ratio-chip">赤ワイン:炭酸水 = 1:1</span></div></div>
+    </div>
+  </section>
+
+  <div class="mega-head"><h2>ノンアルコール</h2></div>
+
+  <section class="cat">
+    <div class="cat-head"><h2>コーヒーメニュー</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">コーヒー(HOT)</div><div class="recipe-price">¥420</div></div>
+        <ul class="step-list"><li>カップ(小)を温める</li><li>マシンで「ホットコーヒー」をセット</li><li>木のソーサーに砂糖・フレッシュ・マドラーをセットして提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">コーヒー(ICE)</div><div class="recipe-price">¥420</div></div>
+        <ul class="step-list"><li>アラカルトグラスに氷満タン</li><li>マシンで該当のものをセット</li><li>ガムシロを添えて提供(木のソーサーは使わない)</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">アメリカンコーヒー(HOT)</div><div class="recipe-price">¥420</div></div>
+        <ul class="step-list"><li>カップ(大)を温める</li><li>マシンで「アメリカン」をセット</li><li>木のソーサーに砂糖・フレッシュ・マドラーをセットして提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">アメリカンコーヒー(ICE)</div><div class="recipe-price">¥420</div></div>
+        <ul class="step-list"><li>アラカルトグラスに氷満タン</li><li>マシンで該当のものをセット</li><li>ガムシロを添えて提供(木のソーサーは使わない)</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カプチーノ(HOT)</div><div class="recipe-price">¥560</div></div>
+        <ul class="step-list"><li>カップ(小)を温める</li><li>マシンで「カプチーノ」をセット</li><li>木のソーサーに砂糖・マドラーをセットして提供(フレッシュは除外)</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カフェラテ(HOT)</div><div class="recipe-price">¥560</div></div>
+        <ul class="step-list"><li>カップ(大)を温める</li><li>マシンで「カフェラテ」をセット</li><li>木のソーサーに砂糖・マドラーをセットして提供(フレッシュは除外)</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カフェラテ(ICE)</div><div class="recipe-price">¥560</div></div>
+        <ul class="step-list"><li>アラカルトグラスに氷満タン</li><li>マシンで該当のものをセット</li><li>ガムシロを添えて提供(木のソーサーは使わない)</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カフェモカ(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list">
+          <li>カップを温める</li>
+          <li>カップにチョコシロップ3プッシュ</li>
+          <li>マシンで「カプチーノ」をセット</li>
+          <li>茶色い部分をスプーンで掬って除外</li>
+          <li>チョコソースをかけてアートする</li>
+          <li>木のソーサーにマドラーをのせて提供</li>
+        </ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">カフェモカ(ICE)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>アラカルトグラスに氷満タンにして、HOTと同様にチョコシロップ・マシン・茶色い部分の除外・チョコソースのアートまで仕上げる</li><li>ストローを刺して提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">キャラメルマキアート(HOT/ICE)</div><div class="recipe-price">¥600</div></div>
+        <div class="note-line">カフェモカのHOT・ICEそれぞれと基本同じ手順。シロップ→キャラメルシロップ、ソース→キャラメルソースに変更</div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ほうじ茶ラテ(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list">
+          <li>カップを温める</li>
+          <li>ほうじ茶12gとお湯24gを入れて混ぜる(冷たい場合は10秒レンチン)</li>
+          <li>ミルクフォームを注ぐ(ラテアートをいい感じに)</li>
+          <li>木のソーサーにスプーンと砂糖を乗せて提供</li>
+        </ul>
+        <div class="note-line">※お客様には「甘みはありますがお好みでご利用ください」と説明</div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">抹茶ラテ(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list">
+          <li>カップを温める</li>
+          <li>抹茶12gとお湯24gを入れて混ぜる(冷たい場合は10秒レンチン)</li>
+          <li>ミルクフォームを注ぐ(ラテアートをいい感じに)</li>
+          <li>木のソーサーにスプーンと砂糖を乗せて提供</li>
+        </ul>
+        <div class="note-line">※お客様には「甘みはありますがお好みでご利用ください」と説明</div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ホットココア</div><div class="recipe-price">¥580(HOT/ICEの一部)</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ココア粉 7g(ローヤルNPCココア)</li><li>砂糖 7g</li><li>お湯 20g</li><li>フォームミルク 110g</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>ココア粉と砂糖をカップに入れて、お湯で粉っぽくなくなるまでスプーンで混ぜる(※電子レンジで10秒チン)</li><li>フォームミルクを入れてさらに混ぜる</li><li>上から生クリームでふた</li><li>ココア粉をまぶす</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">アイスココア</div><div class="recipe-price">¥580(HOT/ICEの一部)</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ココア粉 15g(ローヤルNPCココア)</li><li>砂糖 15g</li><li>お湯 40g</li><li>フォームミルク 110g</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>ココア粉と砂糖をグラスに入れて、お湯で粉っぽくなくなるまでスプーンで混ぜる</li><li>フォームミルクを入れてさらに混ぜる</li><li>氷を入れる(多めだとクリームが浮きやすい)</li><li>上から生クリームでふた</li><li>ココア粉をまぶす</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>えいこく屋(紅茶＆ハーブティー)</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">アッサム(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>茶葉を紅茶用ポットに2杯入れてお湯を8割まで入れ、蓋を閉める</li><li>木のソーサーにカップ・砂糖・フレッシュ・マドラーを乗せて提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">アールグレイ(HOT/ICE)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>茶葉を紅茶用ポットに2杯入れてお湯を8割まで入れ、蓋を閉める</li><li>木のソーサーにカップ・砂糖・フレッシュ・マドラーを乗せて提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ダージリン(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>茶葉を紅茶用ポットに2杯入れてお湯を8割まで入れ、蓋を閉める</li><li>木のソーサーにカップ・砂糖・フレッシュ・マドラーを乗せて提供</li></ul>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">オリジナルハーブティー(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>ハーブ(茶葉)を紅茶用ポットに2杯入れてお湯を8割まで入れ、蓋を閉める</li><li>木のソーサーにカップのみを乗せて提供(砂糖・フレッシュ・マドラーなし)</li></ul>
+        <div class="note-line">程よいシナモンが心地いい味わい</div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">バタフライティー(HOT)</div><div class="recipe-price">¥600</div></div>
+        <ul class="step-list"><li>ハーブ(茶葉)を紅茶用ポットに2杯入れてお湯を8割まで入れ、蓋を閉める</li><li>木のソーサーにカップのみを乗せて提供(砂糖・フレッシュ・マドラーなし)</li></ul>
+        <div class="note-line">紫色がきれいなオリジナルブレンド</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ミルクドリンク</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">いちごミルククリーム</div><div class="recipe-price">¥580</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>ストロベリーシロップ</li><li>牛乳</li><li>ホイップクリーム</li><li>イチゴソース</li><li>ピスタチオ</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>クラッシュアイスをグラス満タンまで入れる</li><li>シロップ6プッシュ入れ、牛乳を満タンまで入れ混ぜる</li><li>ホイップを3周くらい絞る</li><li>イチゴソースをかけて、ピスタチオをふりかける</li><li>木のソーサーに乗せて、ストローとマドラースプーンを添えて提供</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">チョコミルククリーム</div><div class="recipe-price">¥580</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>チョコシロップ</li><li>牛乳</li><li>ホイップクリーム</li><li>チョコソース</li><li>チョコクランチ</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>クラッシュアイスをグラス満タンまで入れる</li><li>シロップ6プッシュ入れ、牛乳を満タンまで入れ混ぜる</li><li>ホイップを3周くらい絞る</li><li>チョコソースをかけて、チョコクランチをふりかける</li><li>木のソーサーに乗せて、ストローとマドラースプーンを添えて提供</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>ソフトドリンク</h2></div>
+    <div class="group-note">オレンジ／グレープフルーツ／アップル／コーラ／ジンジャーエール／ウーロン茶　各¥450、黒ウーロン茶¥500。</div>
+    <div class="recipe-grid">
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">各種ソフトドリンク共通</div></div><ul class="step-list"><li>アラカルトグラスに氷8割入れる</li><li>ドリンクを注ぐ</li><li>ストローを刺して提供</li></ul></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>クリームソーダ</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">トロピカル</div><div class="recipe-price">¥650</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>トロピカルシロップ</li><li>炭酸水</li><li>ホイップクリーム</li><li>バニラアイス</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>クラッシュアイスをグラス9分目まで入れる</li><li>シロップ4プッシュ入れ、炭酸水を8分目まで入れ混ぜる</li><li>ホイップを絞る(蓋するだけの絞り方)</li><li>中のアイスディッシャー16番でバニラアイスを乗せ、上部にホイップ絞る</li><li>木のソーサーに乗せて、ストローとマドラースプーンを添えて提供</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">ストロベリー</div><div class="recipe-price">¥650</div></div><div class="note-line">トロピカルと同じ手順、ストロベリーシロップに差し替え</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">ブルーハワイ</div><div class="recipe-price">¥650</div></div><div class="note-line">トロピカルと同じ手順、ブルーハワイシロップに差し替え</div></div>
+      <div class="recipe"><div class="recipe-head"><div class="recipe-name">グリーンアップル</div><div class="recipe-price">¥650</div></div><div class="note-line">トロピカルと同じ手順、グリーンアップルシロップに差し替え</div></div>
+    </div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>レモネード</h2></div>
+    <div class="recipe-grid">
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">レモネード</div><div class="recipe-price">¥550</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>レモンシロップ 指2本分</li><li>水 8分目</li><li>冷凍レモンスライス 3枚</li><li>ミント</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスに氷を満タンに入れる</li><li>レモンシロップを指2本分入れる</li><li>水を8分目まで入れ、スライス3枚入れる</li><li>ミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">レモネードスカッシュ</div><div class="recipe-price">¥550</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>レモンシロップ 指2本分</li><li>炭酸水 8分目</li><li>冷凍レモンスライス 3枚</li><li>ミント</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスに氷を満タンに入れる</li><li>レモンシロップを指2本分入れる</li><li>炭酸水を8分目まで入れ、スライス3枚入れる</li><li>ミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-head"><div class="recipe-name">ジンジャーレモンスカッシュ</div><div class="recipe-price">¥550</div></div>
+        <div class="recipe-body">
+          <div><div class="col-label">分量</div><ul class="ing-list"><li>レモンシロップ 指2本分</li><li>ジンジャエール 8分目</li><li>冷凍レモンスライス 3枚</li><li>ミント</li></ul></div>
+          <div><div class="col-label">作り方</div><ul class="step-list">
+            <li>グラスに氷を満タンに入れる</li><li>レモンシロップを指2本分入れる</li><li>ジンジャエールを8分目まで入れ、スライス3枚入れる</li><li>ミントを乗せる</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>最終更新：2026/12/12</span>
+    <span>手書きレシピ・昼/夜メニューをもとに作成。</span>
+  </footer>
+
+</div>
+</body>
+</html>

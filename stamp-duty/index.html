@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>収入印紙について</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF;
+    --surface: #FFFFFF;
+    --surface-soft: #ECEFE4;
+    --ink: #22301F;
+    --ink-soft: #566250;
+    --ink-faint: #8B9484;
+    --line: #DCE2D1;
+    --accent: #C07A2B;
+    --accent-ink: #7A4A14;
+    --accent-soft: #F3E2C3;
+    --wait: #B5852B;
+    --wait-soft: #F3E6C9;
+    --danger: #B5452E;
+    --danger-soft: #F3DCD3;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --danger: #E08A6E; --danger-soft: #3A241D;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --danger: #E08A6E; --danger-soft: #3A241D;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:32px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:26px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+  .tag.wait{ background:var(--wait-soft); color:var(--wait); border-color:var(--wait); }
+
+  section.block{ margin-bottom:34px; }
+  .block-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .block-icon{ font-size:18px; }
+  .block-head h2{ font-size:17px; font-weight:700; }
+
+  .note-list{ display:flex; flex-direction:column; gap:10px; }
+  .note-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; box-shadow:var(--shadow); display:flex; gap:14px;
+  }
+  .note-n{
+    flex:none; width:26px; height:26px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent-ink); font-weight:800;
+    display:flex; align-items:center; justify-content:center; font-size:12.5px;
+  }
+  .note-body{ font-size:14px; color:var(--ink); }
+  .note-body .sub{ display:block; margin-top:5px; font-size:12.5px; color:var(--ink-soft); }
+  .note-body .sub b{ color:var(--accent-ink); }
+
+  .danger-box{
+    background:var(--danger-soft); border:1px solid var(--danger); border-radius:10px;
+    padding:14px 18px; margin-bottom:14px; font-size:13.5px; color:var(--ink);
+  }
+  .danger-box .label{ font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--danger); text-transform:uppercase; display:block; margin-bottom:4px; }
+
+  .fee-table{ width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); font-size:13.5px; }
+  .fee-table th, .fee-table td{ padding:10px 14px; border-bottom:1px solid var(--line); text-align:left; }
+  .fee-table th{ background:var(--surface-soft); color:var(--ink-soft); font-weight:700; font-size:12px; }
+  .fee-table tr:last-child td{ border-bottom:none; }
+  .fee-table td.hl{ font-weight:800; color:var(--accent-ink); }
+
+  .example-box{
+    background:var(--surface-soft); border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; margin-top:12px; font-size:13px; color:var(--ink-soft);
+  }
+  .example-box b{ color:var(--ink); }
+
+  .unsure-box{
+    border:1px dashed var(--wait); border-radius:10px; padding:12px 16px; margin-top:12px;
+    font-size:12.5px; color:var(--wait);
+  }
+
+  .source-box{
+    font-size:11.5px; color:var(--ink-faint); margin-top:40px; padding-top:16px; border-top:1px solid var(--line);
+  }
+
+  figure.diagram{
+    margin:14px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:10px; box-shadow:var(--shadow);
+  }
+  figure.diagram img{ width:100%; display:block; border-radius:8px; }
+  figure.diagram figcaption{ font-size:12px; color:var(--ink-faint); text-align:center; margin-top:8px; }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>収入印紙について</h1>
+    <div class="tag-row">
+      <span class="tag">対象：全体共有・レジ対応者</span>
+      <span class="tag wait">ステータス：作成中（随時追記）</span>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><span class="block-icon">🧾</span><h2>いつ必要か</h2></div>
+    <div class="note-list">
+      <div class="note-item">
+        <div class="note-n">1</div>
+        <div class="note-body">領収書は<b>支払い方法が現金の時のみ発行</b>する。<span class="sub">カード・電子マネー・QR決済等はレシートに支払い方法を含む全ての情報が印字されるため、領収書は発行しない。</span></div>
+      </div>
+      <div class="note-item">
+        <div class="note-n">2</div>
+        <div class="note-body">発行条件（印紙が必要かどうか）は<b>「税込みいくらか」</b>で判定する。</div>
+      </div>
+      <div class="note-item">
+        <div class="note-n">3</div>
+        <div class="note-body">
+          税込み金額が<b>5万円未満なら印紙不要</b>。<b>5万円以上〜100万円以下なら収入印紙200円分</b>を貼る。
+          <span class="sub">当店の客単価であれば実務上ほぼこの金額のみで対応できる。</span>
+        </div>
+      </div>
+    </div>
+    <figure class="diagram">
+      <img src="stamp-duty-flow.png" alt="収入印紙を貼るか貼らないかの判定フロー図。領収書を発行する→支払いは現金？いいえならカード・電子マネーは印紙不要→はいなら税込5万円以上？いいえなら印紙不要→はいなら収入印紙200円を貼る（5万円以上100万円以下の場合）。">
+      <figcaption>収入印紙を貼るか貼らないか</figcaption>
+    </figure>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-icon">✍️</span><h2>印紙の消し方（消印）</h2></div>
+    <div class="note-list">
+      <div class="note-item">
+        <div class="note-n">1</div>
+        <div class="note-body">領収書を作成する時（お客様にお渡しする前）に貼る。</div>
+      </div>
+      <div class="note-item">
+        <div class="note-n">2</div>
+        <div class="note-body">印紙と領収書にまたがるように、消印（判をかける）する。</div>
+      </div>
+      <div class="note-item">
+        <div class="note-n">3</div>
+        <div class="note-body">消印は<b>レジ内にある印鑑</b>を使用する。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-icon">📦</span><h2>保管・在庫管理</h2></div>
+    <div class="note-list">
+      <div class="note-item">
+        <div class="note-n">1</div>
+        <div class="note-body">収入印紙はレジ内左上に保管している。</div>
+      </div>
+      <div class="note-item">
+        <div class="note-n">2</div>
+        <div class="note-body">残り<b>2枚になったら必ず報告</b>し、発注依頼書に記入する。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="source-box">
+    ※本ページの税制部分は印紙税法・印紙税法施行令・国税庁の公開情報をもとに整理したもの。国税庁自身も「個別の取引によって課税関係が異なる場合がある」としているため、金額の大きい取引や判断に迷うケースは顧問税理士等に確認すること。
+  </div>
+
+  <footer>
+    <span>最終更新：2026/12/10</span>
+    <span>内容を随時追記していくマニュアルです。</span>
+  </footer>
+</div>
+</body>
+</html>

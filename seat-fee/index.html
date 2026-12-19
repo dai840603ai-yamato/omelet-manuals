@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>席料について</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF; --surface: #FFFFFF; --surface-soft: #ECEFE4;
+    --ink: #22301F; --ink-soft: #566250; --ink-faint: #8B9484; --line: #DCE2D1;
+    --accent: #C07A2B; --accent-ink: #7A4A14; --accent-soft: #F3E2C3;
+    --wait: #B5852B; --wait-soft: #F3E6C9;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:26px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+  .tag.wait{ background:var(--wait-soft); color:var(--wait); border-color:var(--wait); }
+
+  .lede-box{
+    background:var(--surface-soft); border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; margin-bottom:22px; font-size:13.5px; color:var(--ink);
+  }
+  .lede-box b{ color:var(--accent-ink); }
+
+  .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+  table{ border-collapse:collapse; width:100%; min-width:480px; background:var(--surface); font-variant-numeric: tabular-nums; }
+  th,td{ border:1px solid var(--line); text-align:center; padding:12px 14px; font-size:13.5px; }
+  thead th{ background:var(--surface-soft); color:var(--ink-soft); font-weight:700; font-size:12.5px; }
+  tbody th{ background:var(--surface-soft); text-align:left; font-weight:700; font-size:13.5px; color:var(--ink); white-space:nowrap; }
+  tbody th .rowno{ color:var(--accent-ink); font-weight:800; margin-right:6px; }
+  td.mark{ font-size:16px; color:var(--accent); font-weight:800; }
+  td.empty{ color:var(--ink-faint); font-size:11px; }
+  tbody tr:nth-child(even) td{ background:var(--bg); }
+
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; margin:14px 2px 0; font-size:12.5px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend b{ font-size:14px; color:var(--accent); }
+
+  .note-box{
+    background:var(--wait-soft); border:1px solid var(--wait); border-radius:10px;
+    padding:14px 18px; margin-top:24px; font-size:13.5px; color:var(--ink);
+  }
+  .note-box .label{ font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--wait); text-transform:uppercase; display:block; margin-bottom:6px; }
+  .note-box ul{ margin:0; padding-left:18px; }
+  .note-box li{ margin-bottom:4px; }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>席料について</h1>
+    <div class="tag-row">
+      <span class="tag">対象：全体共有・予約受付</span>
+      <span class="tag wait">ステータス：作成中（随時追記）</span>
+    </div>
+  </div>
+
+  <div class="lede-box">
+    <b>ディナータイム（17:30〜23:00）のみ</b>席料を取る。カフェ利用・BAR利用・食事、利用形態に関係なく一律。
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left; background:var(--surface);"></th>
+          <th>ランチタイム</th>
+          <th>ディナータイム<br>（17:30〜23:00）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><span class="rowno">1</span>コース予約<br><span style="font-weight:400; color:var(--ink-soft); font-size:12px;">（一泊二食・アニバコース含む）</span></th>
+          <td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">2</span>パーティー<br><span style="font-weight:400; color:var(--ink-soft); font-size:12px;">（大皿・ビュッフェ等）</span></th>
+          <td class="empty">−</td><td class="empty">−</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">3</span>コース予約なし<br><span style="font-weight:400; color:var(--ink-soft); font-size:12px;">（席のみ予約等）でコース注文</span></th>
+          <td class="empty">−</td><td class="mark">○</td>
+        </tr>
+        <tr>
+          <th><span class="rowno">4</span>予約なし</th>
+          <td class="empty">−</td><td class="mark">○</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><b>○</b> 席料が必要</span>
+    <span><b style="color:var(--ink-faint);">−</b> 不要</span>
+  </div>
+
+  <div class="note-box">
+    <span class="label">対象者について</span>
+    <ul>
+      <li>目安は<b>小学校高学年以上</b>。</li>
+      <li>「お子様ディナー」を頼む場合や、親の料理を分けてもらうレベルの子供は対象外。</li>
+      <li>大人と同じものを注文する場合、明らかに「食いしん坊な幼児」等でなければ席料を取る。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>最終更新：2026/12/10</span>
+    <span>内容を随時追記していくマニュアルです。</span>
+  </footer>
+</div>
+</body>
+</html>

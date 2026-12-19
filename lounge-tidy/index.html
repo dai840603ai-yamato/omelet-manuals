@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ラウンジ・備品の整理整頓ルール</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6EF; --surface:#FFFFFF; --surface-soft:#ECEFE4;
+    --ink:#22301F; --ink-soft:#566250; --ink-faint:#8B9484; --line:#DCE2D1;
+    --accent:#C07A2B; --accent-ink:#7A4A14; --accent-soft:#F3E2C3;
+    --ok:#3E7A52; --ok-soft:#DDEBE0;
+    --wait:#B5852B; --wait-soft:#F3E6C9;
+    --shadow:0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#161D14; --surface:#1E261B; --surface-soft:#242C20;
+      --ink:#ECEFE2; --ink-soft:#ABB5A0; --ink-faint:#76806E; --line:#313A2B;
+      --accent:#E0A34C; --accent-ink:#F0C480; --accent-soft:#3A2C16;
+      --ok:#6FB787; --ok-soft:#22321E;
+      --wait:#D8AE5C; --wait-soft:#332C18;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#161D14; --surface:#1E261B; --surface-soft:#242C20;
+    --ink:#ECEFE2; --ink-soft:#ABB5A0; --ink-faint:#76806E; --line:#313A2B;
+    --accent:#E0A34C; --accent-ink:#F0C480; --accent-soft:#3A2C16;
+    --ok:#6FB787; --ok-soft:#22321E;
+    --wait:#D8AE5C; --wait-soft:#332C18;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;line-height:1.75}
+  img{max-width:100%}
+  h1,h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;text-wrap:balance;margin:0}
+  .wrap{max-width:780px;margin:0 auto;padding:40px 22px 90px}
+
+  .masthead{display:flex;flex-direction:column;gap:8px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;text-transform:uppercase}
+  .masthead h1{font-size:26px;font-weight:800}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);border:1px solid var(--line)}
+  .tag.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+  .tag.target{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+
+  section{margin-bottom:34px}
+  .lede-box{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow);font-size:14px;color:var(--ink);
+  }
+  .lede-box b{color:var(--accent-ink)}
+
+  h2.section-h{font-size:17px;font-weight:700;margin-bottom:14px;color:var(--accent-ink)}
+
+  .rule-list{display:flex;flex-direction:column;gap:10px}
+  .rule{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:13px 16px;box-shadow:var(--shadow);
+  }
+  .rule .n{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;
+  }
+  .rule .t{font-size:14.5px;font-weight:700}
+
+  .warn-box{
+    background:var(--wait-soft);border:1px solid var(--wait);border-radius:12px;
+    padding:16px 20px;font-size:13.5px;color:var(--ink);
+  }
+  .warn-box b{color:var(--wait)}
+
+  .note-box{
+    background:var(--surface-soft);border-radius:10px;padding:14px 18px;font-size:13.5px;color:var(--ink);margin-top:14px;
+  }
+  .note-box b{color:var(--ink)}
+
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:640px){.photo-grid{grid-template-columns:1fr}}
+  .photo-grid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  .photo-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+  .photo-grid figcaption{font-size:11.5px;color:var(--ink-faint);text-align:center;padding:6px 4px}
+
+  footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12.5px;color:var(--ink-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>ラウンジ・備品の整理整頓ルール</h1>
+    <div class="tag-row">
+      <span class="tag">対象：全体共有</span>
+      <span class="tag target">シフト表に名前がある人全員が対象</span>
+      <span class="tag ok">ステータス：完成</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="lede-box">
+      年末年始に向けて、ホテルスペースであるラウンジ(スタッフが物を置いているスペース)が汚くなっていたため整頓しました。<br>
+      <b>以前も一度整頓しましたが、すぐにぐちゃぐちゃにされてしまった実例があります。</b>今回は特に念入りに整頓したので、全員で状態を保てるようご協力をお願いします。
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-h">心がけてほしいこと(5つ)</h2>
+    <div class="rule-list">
+      <div class="rule"><span class="n">1</span><span class="t">使ったら元に戻す</span></div>
+      <div class="rule"><span class="n">2</span><span class="t">整理整頓を心がける</span></div>
+      <div class="rule"><span class="n">3</span><span class="t">次使う人のことを考える</span></div>
+      <div class="rule"><span class="n">4</span><span class="t">分からないものを放置せず聞く</span></div>
+      <div class="rule"><span class="n">5</span><span class="t">そして正しく覚える</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="warn-box">
+      <b>⚠ ご協力のお願い</b><br>
+      以前も掃除しましたが、すぐにぐちゃぐちゃにされてしまいました。さすがに次は注意いたします。上記5点を心がけ、整頓された状態を保てるようご協力をお願いします。
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-h">ドリンクバーの茶葉の置き場所について</h2>
+    <div class="note-box">
+      その時の荷物状況に応じて、<b>安全かつ邪魔にならない場所</b>を考えて置いてください。<b>安全第一</b>でお願いします。
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-h">整頓後の状態(参考写真)</h2>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;">この状態を基準に、使ったら元の場所・向きに戻してください。</p>
+    <div class="photo-grid">
+      <figure><img src="lounge1.jpg" alt="整頓されたラウンジの棚"></figure>
+      <figure><img src="lounge2.jpg" alt="整頓されたラウンジの棚"></figure>
+      <figure><img src="lounge3.jpg" alt="整頓されたラウンジの棚"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-h">パーテーションの配置について</h2>
+    <div class="rule-list" style="margin-bottom:14px;">
+      <div class="rule"><span class="n">1</span><span class="t">写真の通りに配置する</span></div>
+      <div class="rule"><span class="n">2</span><span class="t">開閉は一番手前のパーテーションをスライドさせるだけにする</span></div>
+    </div>
+    <div class="warn-box" style="margin-bottom:14px;">
+      <b>⚠ ご注意</b><br>
+      ホテル側がお客様のご都合で片付けることがあります。その場合は、気づいた人が必ず元に戻してください。
+    </div>
+    <div class="photo-grid">
+      <figure><img src="partition1.jpg" alt="整頓されたパーテーションの配置"></figure>
+      <figure><img src="partition2.jpg" alt="整頓されたパーテーションの配置"></figure>
+      <figure><img src="partition3.jpg" alt="整頓されたパーテーションの配置"></figure>
+    </div>
+  </section>
+
+  <footer>
+    <span>最終更新：2026/12/12</span>
+    <span>山人さんの連絡ノート投稿(2026/12/12)をもとに作成。</span>
+  </footer>
+
+</div>
+</body>
+</html>
