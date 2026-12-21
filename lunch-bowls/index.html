@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランチプレートの小鉢の種類とその配置</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF;
+    --surface: #FFFFFF;
+    --surface-soft: #ECEFE4;
+    --ink: #22301F;
+    --ink-soft: #566250;
+    --ink-faint: #8B9484;
+    --line: #DCE2D1;
+    --accent: #C07A2B;
+    --accent-ink: #7A4A14;
+    --accent-soft: #F3E2C3;
+    --wait: #B5852B;
+    --wait-soft: #F3E6C9;
+    --shadow: 0 1px 2px rgba(34,48,31,.06), 0 8px 24px rgba(34,48,31,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+      --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+      --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+      --wait: #D8AE5C; --wait-soft: #332C18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161D14; --surface: #1E261B; --surface-soft: #242C20;
+    --ink: #ECEFE2; --ink-soft: #ABB5A0; --ink-faint: #76806E;
+    --line: #313A2B; --accent: #E0A34C; --accent-ink: #F0C480; --accent-soft: #3A2C16;
+    --wait: #D8AE5C; --wait-soft: #332C18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; line-height:1.7;
+  }
+  img{max-width:100%}
+  h1,h2{ font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif; text-wrap:balance; margin:0; }
+  .wrap{ max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:22px; margin-bottom:32px; border-bottom:1px solid var(--line); }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; color:var(--accent-ink); font-weight:700; text-transform:uppercase; }
+  .masthead h1{ font-size:25px; font-weight:800; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tag{ font-size:12px; padding:3px 10px; border-radius:999px; background:var(--surface-soft); color:var(--ink-soft); border:1px solid var(--line); }
+  .tag.wait{ background:var(--wait-soft); color:var(--wait); border-color:var(--wait); }
+
+  section.block{ margin-bottom:40px; }
+  .block-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:14px; border-left:5px solid var(--accent); padding-left:12px; }
+  .block-head h2{ font-size:19px; color:var(--accent-ink); }
+
+  .cat-grid{ display:flex; flex-direction:column; gap:18px; }
+  .cat-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .cat-photo{ display:block; width:100%; max-height:420px; object-fit:cover; }
+  .cat-body{ padding:16px 20px; }
+  .cat-name{ font-size:16.5px; font-weight:800; margin-bottom:6px; }
+  .cat-desc{ font-size:13.5px; color:var(--ink-soft); }
+
+  .placeholder-box{
+    border:1px dashed var(--wait); border-radius:12px; padding:22px 20px;
+    text-align:center; font-size:13.5px; color:var(--wait); background:var(--wait-soft);
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:28px;
+    font-size:12.5px; color:var(--ink-faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">カフェオムレット犬山 ・ 業務マニュアル</div>
+    <h1>ランチプレートの小鉢の種類とその配置</h1>
+    <div class="tag-row">
+      <span class="tag">対象：サラダ場・キッチン</span>
+      <span class="tag wait">ステータス：作成中（配置は追記予定）</span>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><h2>小鉢の種類</h2></div>
+    <div class="cat-grid">
+
+      <div class="cat-card">
+        <img class="cat-photo" src="doubutsu.jpg" alt="動物系用小鉢。白い波型の縁の小鉢と、黒いフルーテッド型の小鉢。">
+        <div class="cat-body">
+          <div class="cat-name">① 動物系用小鉢</div>
+          <div class="cat-desc">白の波型小鉢／黒のフルーテッド型小鉢。</div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <img class="cat-photo" src="irodori.jpg" alt="彩り系用小鉢。黄色の角型小鉢、ミントグリーンの丸型小鉢、透明ガラスのフルーテッド型小鉢。">
+        <div class="cat-body">
+          <div class="cat-name">② 彩り系用小鉢</div>
+          <div class="cat-desc">黄色の角型小鉢／ミントグリーンの丸型小鉢／透明ガラスのフルーテッド型小鉢。</div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <img class="cat-photo" src="sonota.jpg" alt="その他用小鉢。ピンクの楕円小鉢、水色の角型小鉢、紺色のフルーテッド型小鉢。">
+        <div class="cat-body">
+          <div class="cat-name">③ その他用小鉢</div>
+          <div class="cat-desc">ピンクの楕円小鉢／水色の角型小鉢／紺色のフルーテッド型小鉢。</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>プレート上の配置</h2></div>
+    <div class="placeholder-box">プレート全体の写真をもとに、後日追記予定</div>
+  </section>
+
+  <footer>
+    <span>最終更新：2026/12/21</span>
+    <span>小鉢の種類を先行して掲載。配置についてはプレート全体の写真が届き次第追記します。</span>
+  </footer>
+</div>
+</body>
+</html>
